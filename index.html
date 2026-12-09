@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KO Shop Portfolio</title>
+<meta name="claude:search" content="An interactive portfolio website for KO Shop Australia, a wholesale supplier of incense, burners, crystals and spiritual goods. A friendly 3D AI-assistant character guides you down the page: the story, the founders, a projector that cycles through ten product ranges, brand logos, reviews and how to register. Looks like a playful creative-portfolio site with serif italics, soft smoke and a dark projector scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a paper-white scroll story led by the KO Shop AI assistant, with one dark projector scene in the middle and a dark contact scene at the end. */
+:root{--paper:#FBF7EF;--paper2:#F3EBDD;--ink:#241A12;--ink2:#6B5843;--gold:#A86F27;--gold2:#E0C28A;--blush:#F3DDD3;--night:#17100B;--night2:#2A1C12;--line:rgba(36,26,18,.14);
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:lowercase}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;letter-spacing:.01em}
+.brand img{width:40px;height:40px;border-radius:10px}
+.bar nav{margin-left:auto;display:flex;gap:22px}
+.bar nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-decoration:none;color:var(--ink2)}
+.bar nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#FFF6E6;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:var(--gold)}
+@media(max-width:760px){.bar nav{display:none}.bar .pill{margin-left:auto;padding:8px 13px;font-size:13px}.brand span{font-size:15px}}
+</style>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#hero"><img src="img/logo.png" alt="KO Shop logo" width="40" height="40"><span>KO Shop Australia</span></a>
+  <nav aria-label="Sections"><a href="#range">range</a><a href="#brands">brands</a><a href="#reviews">reviews</a><a href="#contact">contact</a></nav>
+  <a class="pill" href="https://www.koshopaustralia.com.au/" target="_blank" rel="noopener">koshopaustralia.com.au <span aria-hidden="true">↗</span></a>
+</div></header>
+
+<style>
+.hero{position:relative;padding:56px 0 72px;overflow:hidden;background:radial-gradient(900px 520px at 85% 10%,rgba(243,221,211,.75),transparent 70%),radial-gradient(700px 480px at 0% 100%,rgba(224,194,138,.28),transparent 70%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;position:relative;z-index:2}
+.eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(46px,7.4vw,98px);line-height:.98;margin:18px 0 22px;letter-spacing:-.01em}
+.hero h1 em{color:var(--gold)}
+.lead{font-size:clamp(19px,2.2vw,24px);max-width:30ch;color:var(--ink2)}
+.lead b{font-weight:600;color:var(--ink)}
+.face{display:inline-block;vertical-align:-.28em;width:1.45em;height:1.45em;border-radius:50%;overflow:hidden;background:var(--blush);border:2px solid #fff;box-shadow:0 2px 8px rgba(36,26,18,.18);margin:0 .1em}
+.face img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:26px 0 30px}
+.chips li{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.chips li:nth-child(odd){background:var(--blush);border-color:transparent}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(168,111,39,.28)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(168,111,39,.34)}
+.stage{position:relative;height:580px;width:100%;max-width:470px;margin-inline:auto}
+.blob{position:absolute;inset:4% 2% 16%;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 35% 30%,#fff4ea,var(--blush) 62%,#ecc9bb);animation:morph 12s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:54% 46% 44% 56%/46% 56% 44% 54%;transform:rotate(4deg)}}
+.bust{position:absolute;left:50%;bottom:132px;width:320px;height:360px;transform:translateX(-50%);background:none;border:0;padding:0;cursor:pointer;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-8px)}}
+.bust img{position:absolute;inset:auto 0 0 0;width:100%;opacity:0;transition:opacity .25s,transform .35s;transform:scale(.96);transform-origin:50% 100%}
+.bust img.on{opacity:1;transform:none}
+.bubble{position:absolute;top:34px;right:-6px;max-width:230px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.15;box-shadow:0 10px 26px rgba(36,26,18,.12);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.tap{position:absolute;left:0;top:96px;transform:rotate(-8deg);color:var(--gold)}
+.tablet{position:absolute;bottom:0;left:50%;width:372px;height:214px;transform:translateX(-50%) rotate(-2deg);background:#fff;border:10px solid #2b2119;border-radius:26px;box-shadow:0 28px 50px rgba(36,26,18,.28);overflow:hidden;z-index:3}
+.tablet .scr{height:100%;padding:16px 18px;background:linear-gradient(#fff,#FBEDE6)}
+.tablet .tb{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.tablet .tb i{width:8px;height:8px;border-radius:50%;background:#e9b9a6}.tablet .tb i:nth-child(2){background:#e7d3a2}.tablet .tb i:nth-child(3){background:#bfd3b8}
+.typed{display:block;overflow:hidden;white-space:nowrap;font-size:15.5px;line-height:1.5;animation:type 1s steps(30,end) backwards}
+.typed.l1{font-size:19px;font-family:var(--serif)}
+.typed.l2{animation-delay:.9s}.typed.l3{animation-delay:1.8s}
+.typed.l4{animation-delay:2.7s;color:var(--gold);font-family:var(--serif);font-style:italic;font-size:18px}
+@keyframes type{from{clip-path:inset(0 100% 0 0)}}
+.wisp{position:absolute;pointer-events:none;opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+.w1{right:-4%;top:6%;width:340px}.w2{left:42%;top:-6%;width:260px;animation-duration:21s;animation-delay:-6s}.w3{left:-6%;bottom:6%;width:300px;animation-duration:19s;animation-delay:-3s}
+@keyframes drift{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(26px,-38px) rotate(5deg)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.stage{height:540px}.lead{max-width:none}}
+@media(max-width:420px){.bust{width:270px;height:304px;bottom:126px}.tablet{width:318px;height:204px}.typed{font-size:13.5px}.typed.l1{font-size:16px}.typed.l4{font-size:16px}.bubble{right:0;max-width:170px;font-size:19px}}
+</style>
+<section class="hero" id="hero">
+  <img class="wisp w1" src="img/smoke1.png" alt="">
+  <img class="wisp w2" src="img/smoke2.png" alt="">
+  <img class="wisp w3" src="img/smoke4.png" alt="">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="mono eyebrow">pov · wholesale incense, crystals &amp; spiritual goods</p>
+      <h1>pov: your supplier is <em>not boring.</em></h1>
+      <p class="lead">hi, i'm <span class="face"><img src="img/av_smile.webp" alt=""></span> <b>KO Shop's AI assistant.</b> scroll down and i'll show you around.</p>
+      <ul class="chips" aria-label="KO Shop at a glance">
+        <li>★ 4.5 rated</li><li>200+ shops</li><li>since 2014</li><li>free delivery over $499 (not WA)</li>
+      </ul>
+      <a class="btn" href="#contact">become a trade customer <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="stage" id="stage">
+      <div class="blob"></div>
+      <button class="bust" id="bust" type="button" aria-label="Tap the AI assistant to change her expression">
+        <img class="on" src="img/av_smile.webp" alt="KO Shop AI assistant smiling" data-say="hello, welcome in!">
+        <img src="img/av_shock.webp" alt="KO Shop AI assistant surprised" data-say="200+ shops. yes, really.">
+        <img src="img/av_laugh.webp" alt="KO Shop AI assistant laughing" data-say="we love incense. a lot.">
+        <img src="img/av_serious.webp" alt="KO Shop AI assistant looking serious" data-say="quality is not negotiable.">
+      </button>
+      <div class="bubble" id="bubble" aria-live="polite">hello, welcome in!</div>
+      <span class="tap mono">tap me!</span>
+      <div class="tablet" aria-label="Tablet showing a welcome note">
+        <div class="scr">
+          <div class="tb"><i></i><i></i><i></i><span>ko shop · welcome</span></div>
+          <span class="typed l1" id="tl1">welcome to KO Shop.</span>
+          <span class="typed l2" id="tl2">i'll show you around:</span>
+          <span class="typed l3" id="tl3">our story, our range and our brands.</span>
+          <span class="typed l4" id="tl4">tap me again!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{padding:96px 0 40px;background:var(--paper)}
+.about .wrap{max-width:980px}
+.big{font-size:clamp(26px,4vw,50px);line-height:1.28;font-family:var(--serif);margin:22px 0 56px;letter-spacing:-.005em}
+.big em{color:var(--gold)}
+.big .w{opacity:.42;transition:opacity .35s}.big .w.on{opacity:1}
+.chip{display:inline-block;font-family:var(--mono);font-size:.46em;letter-spacing:.05em;padding:.28em .8em;border-radius:999px;background:var(--blush);vertical-align:.34em;margin:0 .15em}
+.thumb{display:inline-block;width:1.5em;height:1.5em;border-radius:50%;overflow:hidden;vertical-align:-.3em;border:2px solid #fff;box-shadow:0 2px 8px rgba(36,26,18,.2);background:#fff;margin:0 .12em}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.stats div{padding:22px 18px 8px 0;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1}
+.stats span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink2)}
+@media(max-width:640px){.stats{grid-template-columns:1fr 1fr}.stats div{border-right:0;border-bottom:1px solid var(--line);padding:16px 0 12px}}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <p class="mono eyebrow">01 · who we are</p>
+  <p class="big" id="intro"><em>KO Shop</em> began in <span class="chip">2014</span> as a small shop in Queenscliff, a seaside town, and today we supply <span class="chip">200+</span> shops across Australia and New Zealand. we are one of the largest importers of incense sticks <span class="thumb"><img src="img/p_nitirajdisp.webp" alt=""></span> burners <span class="thumb"><img src="img/s_burner.jpg" alt=""></span> cauldrons <span class="thumb"><img src="img/p_cauldrons.webp" alt=""></span> and white sage <span class="thumb"><img src="img/p_whitesage.webp" alt=""></span> in the country. every product is natural, pure and good. <em>rich in fragrance, pure in quality.</em></p>
+  <div class="stats">
+    <div><b class="count" data-to="2014" data-plain="1">2014</b><span>year we began</span></div>
+    <div><b class="count" data-to="200" data-suffix="+">200+</b><span>shops we supply</span></div>
+    <div><b class="count" data-to="10">10</b><span>product ranges</span></div>
+    <div><b class="count" data-to="4.5" data-dec="1">4.5</b><span>star customer rating</span></div>
+  </div>
+</div></section>
+
+<style>
+.founders{padding:88px 0 96px;background:var(--paper)}
+.f-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.f-photo{position:relative;max-width:400px;margin-inline:auto;width:100%}
+.f-photo>img{width:100%;border-radius:200px 200px 22px 22px;box-shadow:0 30px 50px rgba(36,26,18,.2);transition:transform .5s}
+.f-photo:hover>img{transform:rotate(-1.5deg) scale(1.01)}
+.f-photo::before{content:"";position:absolute;inset:-14px;border:1.5px solid var(--gold2);border-radius:214px 214px 32px 32px;z-index:-1}
+.badge{position:absolute;right:-34px;bottom:46px;width:132px;height:132px;color:var(--gold);background:var(--paper);border-radius:50%}
+.badge svg{position:absolute;inset:0;animation:spin 26s linear infinite}
+.badge img{position:absolute;inset:34px;width:64px;height:64px;border-radius:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.founders h2{font-size:clamp(34px,4.8vw,62px);line-height:1.05;margin:16px 0 22px}
+.founders h2 em{color:var(--gold)}
+.founders p.story{max-width:56ch;color:var(--ink2);margin-bottom:14px;font-size:18px}
+.names{display:flex;align-items:center;gap:12px;margin:26px 0 16px;font-family:var(--serif);font-size:30px}
+.names small{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tags span{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:8px 15px;border:1px solid var(--gold);border-radius:999px;color:var(--gold)}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr;gap:44px}.badge{right:-6px}}
+</style>
+<section class="founders" id="founders"><div class="wrap f-grid">
+  <div class="f-photo">
+    <img src="img/founders.webp" alt="Apoorva and Sahana Gaonkar, the founders of KO Shop">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs><text font-family="DM Mono, monospace" font-size="13.5" letter-spacing="2.6" fill="currentColor"><textPath href="#circ" textLength="496" lengthAdjust="spacing">fine craft · rich fragrance · since 2014 ·</textPath></text></svg>
+      <img src="img/logo.png" alt="">
+    </div>
+  </div>
+  <div>
+    <p class="mono eyebrow">02 · the hearts behind ko shop</p>
+    <h2>every beautiful thing has a story, and <em>a pair of hands</em> behind it.</h2>
+    <p class="story">Apoorva and Sahana loved India's handmade treasures. Then they saw who makes them: skilled hands in small villages and towns. Behind every bowl, bag and stick of incense is a family and a livelihood.</p>
+    <p class="story">So they started KO to share natural, pure and good products with Australia, sourced fairly and with care. It began in 2014 as a small shop in Queenscliff, a seaside town. People wanted more, and in 2017 KO grew into a wholesale business.</p>
+    <div class="names">Apoorva &amp; Sahana Gaonkar <small>founders</small></div>
+    <div class="tags"><span>natural</span><span>pure</span><span>ethically sourced</span><span>fair trade</span></div>
+  </div>
+</div></section>
+
+<style>
+.desk{position:relative;background:var(--night);color:#FFF1DC;padding:96px 0 84px;overflow:hidden;isolation:isolate}
+.desk::before{content:"";position:absolute;inset:0;background:url(img/s_smoke.jpg) 85% 40%/auto 120% no-repeat;opacity:.34;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 70%);mask-image:linear-gradient(90deg,transparent 10%,#000 70%)}
+.desk::after{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 50% 55%,rgba(255,200,120,.12),transparent 70%);z-index:-1}
+.desk .eyebrow{color:var(--gold2)}
+.desk h2{font-size:clamp(40px,6vw,82px);line-height:1;margin:14px 0 10px}
+.desk h2 em{color:var(--gold2)}
+.desk .sub{color:#D9C7AA;max-width:46ch}
+.rig{display:grid;grid-template-columns:190px minmax(40px,1fr) minmax(280px,380px);align-items:center;margin:48px 0 28px}
+.proj{position:relative;width:176px;height:132px;justify-self:end;margin-right:-6px;z-index:2}
+.pbody{position:absolute;inset:20px 0 0 0;border-radius:20px;background:linear-gradient(#f4e8d3,#d8c4a0);box-shadow:0 24px 36px rgba(0,0,0,.55),inset 0 -7px 0 rgba(0,0,0,.14)}
+.pbody img{position:absolute;left:16px;top:22px;width:56px;height:56px;border-radius:12px}
+.pbody .led{position:absolute;left:18px;bottom:14px;width:9px;height:9px;border-radius:50%;background:#ffb24a;box-shadow:0 0 10px 3px rgba(255,178,74,.8);animation:led 1.6s ease-in-out infinite}
+@keyframes led{50%{opacity:.35}}
+.reel{position:absolute;top:-6px;width:58px;height:58px;border-radius:50%;border:6px solid #2a1d11;background:conic-gradient(#cdb88f 0 12%,#2a1d11 12% 18%,#cdb88f 18% 45%,#2a1d11 45% 51%,#cdb88f 51% 78%,#2a1d11 78% 84%,#cdb88f 84%);animation:spin 5s linear infinite}
+.reel.r1{left:18px}.reel.r2{left:84px}
+.lens{position:absolute;right:-18px;top:calc(50% - 8px);width:58px;height:58px;margin-top:-4px;border-radius:50%;border:7px solid #2a1d11;background:radial-gradient(circle at 40% 38%,#fffaf0,#e7c27a 48%,#6b4a1d 78%);box-shadow:0 0 46px 14px rgba(255,214,140,.55)}
+.legs{position:absolute;bottom:-14px;left:26px;right:26px;display:flex;justify-content:space-between}.legs i{width:10px;height:18px;background:#2a1d11;border-radius:0 0 4px 4px}
+.beam{position:relative;align-self:stretch;clip-path:polygon(0 47.5%,100% 0,100% 100%,0 52.5%);background:linear-gradient(90deg,rgba(255,224,160,.62),rgba(255,224,160,.14));animation:flick 3.2s ease-in-out infinite}
+@keyframes flick{50%{opacity:.8}}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3d6;opacity:0;animation:dust 6s linear infinite}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(60px,-30px)}}
+.screen{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#0c0805;box-shadow:0 0 0 8px #2a1d11,0 0 0 9px rgba(224,194,138,.4),0 0 90px rgba(255,205,130,.26)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.07);transition:opacity .8s,transform 1.6s}
+.slide.on{opacity:1;transform:none}
+.slide>img.ph{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(10,6,3,.72))}
+.slide.prod{background:radial-gradient(circle at 50% 40%,#fffaf0,#efe2c9)}
+.slide.prod .pics{position:absolute;inset:10% 8% 22%;display:flex;align-items:center;justify-content:center;gap:4%}
+.slide.prod .pics img{max-width:50%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
+.slide.prod::after{background:linear-gradient(transparent 62%,rgba(10,6,3,.55))}
+.screen .cap{position:absolute;left:18px;bottom:16px;z-index:3;font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:#FFF1DC}
+.screen .scan{position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.07) 3px 4px);animation:flick 4s ease-in-out infinite}
+.deck-info{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-top:1px solid rgba(255,241,220,.18);padding-top:24px}
+.deck-info h3{font-size:clamp(34px,5vw,60px);line-height:1;font-style:italic}
+.deck-info p{color:#D9C7AA;margin-top:8px;min-height:1.6em}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,241,220,.4);background:transparent;color:#FFF1DC;font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.ctrl button:hover{background:var(--gold2);color:var(--night)}
+.bar2{height:2px;background:rgba(255,241,220,.18);margin-top:22px;border-radius:2px;overflow:hidden}.bar2 i{display:block;height:100%;width:0;background:var(--gold2)}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.rchips button{font-family:var(--mono);font-size:12px;letter-spacing:.05em;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,241,220,.3);background:transparent;color:#E9D8BC;cursor:pointer;transition:all .2s}
+.rchips button:hover{border-color:var(--gold2)}.rchips button.on{background:var(--gold2);color:var(--night);border-color:var(--gold2)}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px;font-family:var(--serif);font-style:italic;font-size:26px}
+.more .pill{background:#FFF1DC;color:#5a3a15;font-family:var(--sans);font-style:normal}
+.more .pill:hover{background:var(--gold2)}
+.dw{position:absolute;pointer-events:none;opacity:.35;z-index:-1;animation:drift 20s ease-in-out infinite alternate}
+@media(max-width:900px){.rig{grid-template-columns:1fr;margin:36px 0 22px}.proj,.beam{display:none}.screen{max-width:380px;margin-inline:auto;width:100%}.deck-info{grid-template-columns:1fr}}
+</style>
+<section class="desk" id="range">
+  <img class="dw" src="img/smokeL1.png" alt="" style="right:2%;top:6%;width:320px">
+  <img class="dw" src="img/smokeL2.png" alt="" style="left:4%;bottom:8%;width:260px;animation-delay:-8s">
+  <div class="wrap">
+    <p class="mono eyebrow">03 · the range</p>
+    <h2>ten ranges. <em>one supplier.</em></h2>
+    <p class="sub">press play on the projector. each slide is one range you can stock.</p>
+    <div class="rig">
+      <div class="proj" aria-hidden="true"><div class="pbody"><span class="reel r1"></span><span class="reel r2"></span><img src="img/logo.png" alt=""><span class="led"></span></div><span class="lens"></span><div class="legs"><i></i><i></i></div></div>
+      <div class="beam" id="beam" aria-hidden="true"></div>
+      <div class="screen" id="screen" aria-live="polite">
+        <figure class="slide on"><img class="ph" src="img/s_incense.jpg" alt="Incense cone on a stone with lavender and smoke"></figure>
+        <figure class="slide"><img class="ph" src="img/s_sticks.jpg" alt="Raw dhoop and incense sticks on kraft paper" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_burner.jpg" alt="A brass incense burner with smoke" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_sage.jpg" alt="A basket of white sage and palo santo smudge bundles" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_crystals.jpg" alt="Crystals and candles on a dark table" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_candles.jpg" alt="A lit candle among crystals" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_rose.jpg" alt="A stone bowl of rose petals with rising smoke" loading="lazy"></figure>
+        <figure class="slide"><img class="ph" src="img/s_ritual.jpg" alt="Incense sticks in a holder with lavender, sage and resin" loading="lazy"></figure>
+        <figure class="slide prod"><div class="pics"><img src="img/p_bells.webp" alt="Brass pooja bells" loading="lazy"><img src="img/p_bowl.webp" alt="A singing bowl" loading="lazy"></div></figure>
+        <figure class="slide prod"><div class="pics"><img src="img/p_nitirajdisp.webp" alt="Nitiraj wooden incense display" loading="lazy" style="max-width:70%"></div></figure>
+        <div class="cap mono" id="cap">01 / 10</div><div class="scan"></div>
+      </div>
+    </div>
+    <div class="deck-info">
+      <div><h3 id="rtitle">Incense Products</h3><p id="rdesc">Cones, sticks, dhoop and powders.</p></div>
+      <div class="ctrl"><button id="prev" type="button" aria-label="Previous range">←</button><button id="play" type="button" aria-label="Pause the slideshow">❚❚</button><button id="next" type="button" aria-label="Next range">→</button></div>
+    </div>
+    <div class="bar2"><i id="prog"></i></div>
+    <div class="rchips" id="rchips" role="tablist" aria-label="Product ranges"></div>
+    <div class="more"><span>…and many more options in every range.</span><a class="pill" href="https://www.koshopaustralia.com.au/front/shop" target="_blank" rel="noopener">see the full range at koshopaustralia.com.au <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+
+<style>
+.brands{padding:96px 0 80px;background:var(--paper)}
+.brands h2{font-size:clamp(38px,5.6vw,76px);line-height:1;margin:14px 0 36px}
+.brands h2 em{color:var(--gold)}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:marq 46s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.lg{flex:none;width:190px;height:104px;background:#fff;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;padding:16px;transition:transform .25s,box-shadow .25s}
+.lg:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 28px rgba(36,26,18,.14)}
+.lg img{max-height:70px;width:auto;max-width:100%;object-fit:contain}
+.exc{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:48px;padding:28px 30px;border-radius:26px;background:var(--paper2)}
+.exc b{font-family:var(--serif);font-weight:400;font-size:clamp(64px,9vw,120px);line-height:.8;color:var(--gold)}
+.exc p{font-family:var(--serif);font-size:clamp(22px,2.6vw,32px);line-height:1.15}
+.exc ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:16px 0 0}
+.exc li{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--gold);color:var(--gold)}
+.brands .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:30px;font-family:var(--serif);font-style:italic;font-size:26px}
+@media(max-width:700px){.exc{grid-template-columns:1fr;gap:10px}.lg{width:156px;height:88px}}
+</style>
+<section class="brands" id="brands"><div class="wrap">
+  <p class="mono eyebrow">04 · brands we carry</p>
+  <h2>the labels shops <em>ask for by name.</em></h2>
+  <div class="marq"><div class="track">
+    <div class="lg"><img src="img/l_nitiraj.png" alt="Nitiraj"></div><div class="lg"><img src="img/l_aromatika.png" alt="Aromatika"></div><div class="lg"><img src="img/l_arotatvika.png" alt="Arotatvika"></div><div class="lg"><img src="img/l_satya.png" alt="Satya"></div><div class="lg"><img src="img/l_parimal.png" alt="Parimal"></div><div class="lg"><img src="img/l_nandita.png" alt="Nandita"></div><div class="lg"><img src="img/l_zedblack.png" alt="Zed Black"></div><div class="lg"><img src="img/l_chakra.png" alt="Chakra"></div><div class="lg"><img src="img/l_ampliscent.png" alt="Ampliscent"></div><div class="lg"><img src="img/l_kangana.png" alt="Kangana"></div><div class="lg"><img src="img/l_orva.png" alt="Orva"></div><div class="lg"><img src="img/l_bluntblack.png" alt="Blunt Black"></div>
+    <div class="lg" aria-hidden="true"><img src="img/l_nitiraj.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_aromatika.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_arotatvika.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_satya.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_parimal.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_nandita.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_zedblack.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_chakra.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_ampliscent.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_kangana.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_orva.png" alt=""></div><div class="lg" aria-hidden="true"><img src="img/l_bluntblack.png" alt=""></div>
+  </div></div>
+  <div class="exc">
+    <b>4</b>
+    <div><p>exclusive brands you can buy through KO Shop. plus our own smudge range.</p>
+      <ul><li>Nitiraj</li><li>OM</li><li>Aromatika</li><li>Arotatvika</li><li>KO white sage &amp; palo santo</li></ul></div>
+  </div>
+  <div class="more"><span>…and many more brands.</span><a class="pill" href="https://www.koshopaustralia.com.au/front/shop" target="_blank" rel="noopener">shop all brands at koshopaustralia.com.au <span aria-hidden="true">↗</span></a></div>
+</div></section>
+
+<style>
+.supply{padding:88px 0 40px;background:var(--paper2);overflow:hidden}
+.s-top{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end}
+.supply .mega{font-family:var(--serif);font-size:clamp(96px,17vw,230px);line-height:.8;color:var(--gold);letter-spacing:-.02em}
+.supply h2{font-size:clamp(30px,4vw,52px);line-height:1.08}
+.supply p.note{color:var(--ink2);margin-top:12px;max-width:44ch}
+.walk{position:relative;height:400px;margin-top:48px}
+.ground{position:absolute;left:0;right:0;bottom:22px;border-top:2px dashed rgba(36,26,18,.3)}
+.walker{position:absolute;left:0;bottom:16px;width:150px;will-change:transform}
+.walker img{width:100%;animation:step .55s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes step{from{transform:translateY(0) rotate(-1.2deg)}to{transform:translateY(-7px) rotate(1.2deg)}}
+.sign{position:absolute;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:transform .35s}
+.sign span{font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
+.sign i{width:2px;height:96px;background:rgba(36,26,18,.3)}
+.sign.hit span{background:var(--gold);color:#fff;transform:translateY(-6px) scale(1.06);border-color:var(--gold)}
+.kinds{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:26px 0 56px;font-family:var(--serif);font-size:24px}
+.kinds b{font-family:var(--mono);font-weight:500;font-size:12.5px;letter-spacing:.06em;background:var(--gold);color:#fff;padding:9px 16px;border-radius:999px}
+@media(max-width:760px){.s-top{grid-template-columns:1fr;gap:10px}.sign:nth-of-type(2n) i{height:60px}.sign span{font-size:11px;padding:7px 9px}.walk{height:340px}.walker{width:112px}}
+</style>
+<section class="supply" id="supply"><div class="wrap">
+  <p class="mono eyebrow">05 · who we supply</p>
+  <div class="s-top">
+    <div class="mega"><span class="count" data-to="200" data-suffix="+">200+</span></div>
+    <div><h2>retail customers, and a very good walk to meet them.</h2><p class="note">online or in-store, you can register as a trade customer.</p></div>
+  </div>
+  <div class="walk" id="walk">
+    <div class="sign" style="left:20%"><span>new age stores</span><i></i></div>
+    <div class="sign" style="left:42%"><span>crystal shops</span><i></i></div>
+    <div class="sign" style="left:64%"><span>wellness centres</span><i></i></div>
+    <div class="sign" style="left:86%"><span>whole foods stores</span><i></i></div>
+    <div class="ground"></div>
+    <div class="walker" id="walker"><img src="img/av_walk.webp" alt="KO Shop AI assistant walking with a coffee and a phone"></div>
+  </div>
+  <div class="kinds"><span>we supply</span><b>retailers</b><b>wholesalers</b><b>distributors</b><span>across Australia and New Zealand.</span></div>
+</div></section>
+
+<style>
+.reviews{padding:96px 0 90px;background:var(--paper);position:relative}
+.reviews h2{font-size:clamp(38px,5.6vw,76px);line-height:1;margin:14px 0 44px}
+.reviews h2 em{color:var(--gold)}
+.r-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 28px 22px;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;gap:18px}
+.rev:nth-child(1){transform:rotate(-1.2deg)}.rev:nth-child(2){transform:rotate(1deg)}.rev:nth-child(3){transform:rotate(.7deg)}
+.rev:hover{transform:rotate(0) translateY(-6px);box-shadow:0 22px 40px rgba(36,26,18,.14)}
+.rev q{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,31px);line-height:1.18;quotes:"“" "”"}
+.rev footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.stars{color:var(--gold);letter-spacing:3px;font-size:18px}
+.more-r{position:relative;background:var(--gold);color:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-height:230px;overflow:hidden}
+.more-r h3{font-size:clamp(34px,4vw,50px);font-style:italic;line-height:1}
+.more-r .stars{color:#fff}
+.more-r .rate{font-family:var(--mono);font-size:13px;letter-spacing:.08em}
+.more-r .pill{background:#FFF6E6;color:#6b4318;align-self:flex-start}
+.more-r .pill:hover{background:#fff}
+.peek{position:absolute;right:14px;bottom:-46px;width:150px;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.more-r:hover .peek{transform:translateY(-16px) rotate(-5deg)}
+@media(max-width:760px){.r-grid{grid-template-columns:1fr}.peek{width:104px;bottom:-34px}.rev:nth-child(n){transform:none}}
+</style>
+<section class="reviews" id="reviews"><div class="wrap">
+  <p class="mono eyebrow">06 · what customers say</p>
+  <h2>happy customers, <em>said in their words.</em></h2>
+  <div class="r-grid">
+    <article class="rev"><q>I would recommend all my pals to visit KO SHOP to purchase the wonderful collection.</q><footer><span class="mono">brett ross</span><span class="stars" aria-label="5 stars">★★★★★</span></footer></article>
+    <article class="rev"><q>Great customer service, very accommodating staff with a great range of products.</q><footer><span class="mono">michael blay</span><span class="stars" aria-label="5 stars">★★★★★</span></footer></article>
+    <article class="rev"><q>The collection is perfect! I will visit again for sure.</q><footer><span class="mono">john derw</span><span class="stars" aria-label="5 stars">★★★★★</span></footer></article>
+    <div class="more-r">
+      <img class="peek" src="img/av_laugh.webp" alt="">
+      <h3>…and many more.</h3>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <span class="rate">rated 4.5 stars</span>
+      <a class="pill" href="https://www.koshopaustralia.com.au/" target="_blank" rel="noopener">read more reviews on our website <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.why{padding:92px 0 100px;background:var(--paper2)}
+.why h2{font-size:clamp(38px,5.6vw,76px);line-height:1;margin:14px 0 40px}
+.why h2 em{color:var(--gold)}
+.w-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wc{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 26px 28px;min-height:210px;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;gap:10px}
+.wc:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 34px rgba(36,26,18,.1)}
+.wc .n{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gold)}
+.wc h3{font-size:32px;line-height:1.05}
+.wc p{color:var(--ink2);font-size:16px}
+@media(max-width:900px){.w-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.w-grid{grid-template-columns:1fr}.wc{min-height:0}}
+</style>
+<section class="why" id="why"><div class="wrap">
+  <p class="mono eyebrow">07 · why partner with us</p>
+  <h2>six reasons shops <em>stay with us.</em></h2>
+  <div class="w-grid">
+    <div class="wc"><span class="n">01</span><h3>Exclusive brands</h3><p>Nitiraj, OM, Aromatika and Arotatvika, through KO Shop.</p></div>
+    <div class="wc"><span class="n">02</span><h3>One supplier</h3><p>Ten ranges, from incense and burners to crystals and candles.</p></div>
+    <div class="wc"><span class="n">03</span><h3>Premium quality</h3><p>Natural, carefully chosen products that look and smell rich.</p></div>
+    <div class="wc"><span class="n">04</span><h3>Fast, free delivery</h3><p>Free shipping on Australian orders of $499 or more (not WA).</p></div>
+    <div class="wc"><span class="n">05</span><h3>Easy payment</h3><p>Visa, Mastercard, Afterpay and PayPal are all accepted.</p></div>
+    <div class="wc"><span class="n">06</span><h3>A real team</h3><p>Based in Grovedale, VIC. Call 1300 181 256, Monday to Friday.</p></div>
+  </div>
+</div></section>
+
+<style>
+.contact{position:relative;background:var(--night);color:#FFF1DC;padding:96px 0 70px;overflow:hidden;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:0;background:url(img/s_smoke.jpg) 10% 30%/auto 130% no-repeat;opacity:.3;z-index:-1;-webkit-mask-image:linear-gradient(270deg,transparent 5%,#000 80%);mask-image:linear-gradient(270deg,transparent 5%,#000 80%)}
+.contact .eyebrow{color:var(--gold2)}
+.contact h2{font-size:clamp(42px,7vw,96px);line-height:.98;margin:14px 0 36px}
+.contact h2 em{color:var(--gold2)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+.steps b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;line-height:1;color:var(--gold2)}
+.steps h3{font-size:30px;line-height:1.1}
+.steps p{color:#D9C7AA;font-size:16px;margin-top:4px}
+.contact .btn{margin-top:32px;background:var(--gold2);color:var(--night);box-shadow:0 12px 28px rgba(224,194,138,.25)}
+.card{position:relative;background:#FBF7EF;color:var(--ink);border-radius:26px;padding:28px;display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.card .qr{width:150px;height:150px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.card .sc{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold)}
+.card .ph{font-family:var(--serif);font-size:clamp(34px,4.4vw,46px);line-height:1;margin:6px 0 4px}
+.card .ph+p{font-size:14.5px;color:var(--ink2)}
+.card .rows{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:grid;gap:6px;font-size:15.5px}
+.card .rows a{color:var(--gold);font-weight:600}
+.card .rows span{color:var(--ink2);font-size:14px}
+.hi{position:absolute;right:18px;bottom:100%;width:200px;margin-bottom:-4px;pointer-events:none}
+.hi img{width:100%;animation:bob2 4.6s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(-7px)}}
+.hi span{position:absolute;left:-100px;top:112px;background:#fff;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:21px;border-radius:16px 16px 4px 16px;padding:9px 14px;box-shadow:0 8px 20px rgba(0,0,0,.3);white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,241,220,.18);color:#BFA98A;font-size:14px}
+.foot img{width:34px;height:34px;border-radius:9px}
+@media(max-width:900px){.c-grid{grid-template-columns:1fr;gap:96px}.card{grid-template-columns:1fr;justify-items:start}.hi{width:150px}.hi span{left:-96px;top:84px}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+  <p class="mono eyebrow">08 · next steps</p>
+  <h2>want to stock <em>KO Shop?</em> let's work together.</h2>
+  <div class="c-grid">
+    <div>
+      <ol class="steps">
+        <li><b>01</b><div><h3>Register your business</h3><p>Sign up at koshopaustralia.com.au/registration with your business details.</p></div></li>
+        <li><b>02</b><div><h3>Browse the full range</h3><p>Ten ranges, four exclusive brands and ready-to-sell starter kits.</p></div></li>
+        <li><b>03</b><div><h3>Place your order</h3><p>Free shipping on Australian orders of $499 or more, except to WA.</p></div></li>
+      </ol>
+      <a class="btn" href="https://www.koshopaustralia.com.au/registration" target="_blank" rel="noopener">register now <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="card">
+      <div class="hi" aria-hidden="true"><img src="img/av_smile.webp" alt=""><span>see you soon!</span></div>
+      <img class="qr" src="img/qr.png" alt="QR code that opens the KO Shop trade registration page">
+      <div><p class="sc">scan to register</p><p class="ph">1300 181 256</p><p>Monday to Friday, 9:00 AM to 5:30 PM</p></div>
+      <div class="rows">
+        <a href="mailto:sales@koshopaustralia.com.au">sales@koshopaustralia.com.au</a>
+        <span>176 Marshalltown Road, Grovedale VIC 3216</span>
+        <span>Instagram @thekoshop · Facebook koshopaustralia</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><img src="img/logo.png" alt="KO Shop logo"><span>KO Shop Australia · rich in fragrance, pure in quality.</span></div>
+</div></section>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* the assistant changes expression when tapped */
+  var imgs=$$('#bust img'),bubble=$('#bubble'),ix=0;
+  var BOARD=[
+    ["welcome to KO Shop.","i'll show you around:","our story, our range and our brands.","tap me again!"],
+    ["200+ shops stock KO Shop.","across Australia and New Zealand.","retailers, wholesalers, distributors.","yes, really."],
+    ["we love incense. a lot.","sticks, cones, dhoop and burners,","sage, crystals, candles and more.","ten ranges, one supplier."],
+    ["quality is not negotiable.","every product is natural, pure","and carefully chosen for you.","natural. pure. good."]
+  ];
+  var lines=['tl1','tl2','tl3','tl4'].map(function(id){return document.getElementById(id)});
+  function setFace(n){
+    imgs.forEach(function(im,i){im.classList.toggle('on',i===n)});
+    bubble.textContent=imgs[n].getAttribute('data-say');bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='';
+    lines.forEach(function(el,i){el.textContent=BOARD[n][i];el.style.animation='none'});
+    void lines[0].offsetWidth;
+    lines.forEach(function(el){el.style.animation=''})
+  }
+  $('#bust').addEventListener('click',function(){ix=(ix+1)%imgs.length;setFace(ix)});
+
+  /* Intro text lights up word by word as you scroll */
+  var intro=$('#intro'),words=[];
+  (function split(node){
+    $$(':scope > *',node);
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(t));return}
+          var s=document.createElement('span');s.className='w';s.textContent=t;frag.appendChild(s);words.push(s)
+        });
+        n.parentNode.replaceChild(frag,n)
+      }else if(n.nodeType===1){
+        if(n.tagName==='EM'){split(n)}else{n.classList.add('w');words.push(n)}
+      }
+    })
+  })(intro);
+  function lightWords(){
+    var r=intro.getBoundingClientRect(),vh=window.innerHeight;
+    var p=reduce?1:Math.min(1,Math.max(0,(vh*.9-r.top)/(r.height+vh*.25)));
+    var upto=Math.round(p*words.length*1.05);
+    words.forEach(function(w,i){w.classList.toggle('on',i<upto)})
+  }
+
+  /* Count-up numbers */
+  var counted=false;
+  function runCounts(el){
+    if(reduce)return;
+    var to=parseFloat(el.getAttribute('data-to')),dec=+el.getAttribute('data-dec')||0,suf=el.getAttribute('data-suffix')||'',plain=el.getAttribute('data-plain');
+    var t0=null,from=plain?to-40:0;
+    function f(ts){if(t0===null)t0=ts;var k=Math.min(1,(ts-t0)/1300),e=1-Math.pow(1-k,3),v=from+(to-from)*e;
+      el.textContent=(dec?v.toFixed(dec):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f)
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCounts(e.target);io.unobserve(e.target)}})},{threshold:.6});
+    $$('.count').forEach(function(c){io.observe(c)})
+  }
+
+  /* Projector: ten ranges */
+  var R=[
+    ['Incense Products','Cones, sticks, dhoop and powders.'],['Dhoop and Sticks','Natural dhoop and raw incense sticks.'],['Burners','Backflow, ceramic, soapstone and wooden.'],
+    ['Smudge and Resins','White sage, palo santo and resins.'],['Crystals','Selenite, bead trees and bracelets.'],['Candles and Wax Melts','Tins, votives, tumblers and melts.'],
+    ['Aromatherapy and Wellbeing','Essential oils, attars and soaps.'],['Spiritual and New Age','Cauldrons, altar tools and wind chimes.'],['Pooja Items','Traditional pooja essentials.'],['Starter Displays','Displays that are ready for your shelves.']
+  ];
+  var slides=$$('#screen .slide'),cur=0,playing=!reduce,timer=null,DUR=4800,chips=$('#rchips'),prog=$('#prog'),playBtn=$('#play'),started=0;
+  R.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r[0].toLowerCase();b.setAttribute('role','tab');b.addEventListener('click',function(){go(i,true)});chips.appendChild(b)});
+  var chipEls=$$('button',chips);
+  function pad(n){return (n<10?'0':'')+n}
+  function go(n,user){
+    cur=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.classList.toggle('on',i===cur);var im=$('img.ph',s);if(im&&im.loading==='lazy'){im.loading='eager'}});
+    chipEls.forEach(function(c,i){c.classList.toggle('on',i===cur);c.setAttribute('aria-selected',i===cur?'true':'false')});
+    $('#rtitle').textContent=R[cur][0];$('#rdesc').textContent=R[cur][1];$('#cap').textContent=pad(cur+1)+' / '+pad(slides.length);
+    if(user){started=performance.now()}
+    started=performance.now()
+  }
+  function setPlay(on){playing=on;playBtn.textContent=on?'❚❚':'▶';playBtn.setAttribute('aria-label',on?'Pause the slideshow':'Play the slideshow');started=performance.now()}
+  $('#prev').addEventListener('click',function(){go(cur-1,true)});$('#next').addEventListener('click',function(){go(cur+1,true)});
+  playBtn.addEventListener('click',function(){setPlay(!playing)});
+  var desk=$('#range');
+  desk.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){go(cur+1,true)}else if(e.key==='ArrowLeft'){go(cur-1,true)}});
+  setPlay(!reduce);go(0);
+  var deskVisible=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){deskVisible=es[0].isIntersecting},{threshold:.25}).observe(desk)}else{deskVisible=true}
+  function tick(ts){
+    if(playing&&deskVisible){var k=Math.min(1,(performance.now()-started)/DUR);prog.style.width=(k*100)+'%';if(k>=1){go(cur+1)}}
+    else if(!playing){prog.style.width='0%'}
+    requestAnimationFrame(tick)
+  }
+  if(!reduce)requestAnimationFrame(tick);
+  /* floating dust in the projector beam */
+  var beam=$('#beam');
+  for(var d=0;d<16;d++){var s=document.createElement('span');s.className='dust';s.style.left=(Math.random()*85)+'%';s.style.top=(18+Math.random()*64)+'%';s.style.animationDelay=(-Math.random()*6)+'s';s.style.animationDuration=(4+Math.random()*4)+'s';beam.appendChild(s)}
+
+  /* the assistant walks across the supply section as you scroll */
+  var walk=$('#walk'),walker=$('#walker'),signs=$$('.sign',walk);
+  function moveWalker(){
+    var r=walk.getBoundingClientRect(),vh=window.innerHeight;
+    var p=reduce?.85:Math.min(1,Math.max(0,(vh-r.top)/(vh*.8)));
+    var max=walk.clientWidth-walker.offsetWidth;
+    var x=p*max;walker.style.transform='translateX('+x+'px)';
+    var cx=x+walker.offsetWidth/2;
+    signs.forEach(function(s){var sx=s.offsetLeft;s.classList.toggle('hit',cx>sx-30)})
+  }
+
+  var ticking=false;
+  function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){lightWords();moveWalker();ticking=false})}
+  window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+  lightWords();moveWalker();
+})();
+</script>
+</body>
+</html>
